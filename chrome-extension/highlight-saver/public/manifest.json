@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "Website Highlight Saver",
+  "description": "Highlight text on any page and save it locally with optional AI summary.",
+  "version": "1.0.0",
+  "action": {
+    "default_title": "Website Highlight Saver",
+    "default_popup": "popup/index.html"
+  },
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://api.openai.com/*"
+  ],
+  "background": {
+    "service_worker": "background/index.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content/index.js"],
+      "css": ["content/content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "options_page": "options/index.html"
+} 
